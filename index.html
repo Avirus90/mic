@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mic Test</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#eef2ff;
+  font-family:Arial;
+}
+.box{
+  background:#fff;
+  padding:25px;
+  border-radius:16px;
+  text-align:center;
+  width:90%;
+  max-width:360px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+button{
+  padding:14px 22px;
+  font-size:16px;
+  border:none;
+  border-radius:12px;
+  background:#2563eb;
+  color:white;
+}
+#out{
+  margin-top:15px;
+  font-size:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h3>🎤 Mic Permission Test</h3>
+  <button onclick="startMic()">Start Mic</button>
+  <div id="out">Button dabao aur bolo…</div>
+</div>
+
+<script>
+function startMic(){
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+    alert("Speech Recognition supported nahi hai");
+    return;
+  }
+
+  const rec = new SpeechRecognition();
+  rec.lang = "hi-IN";
+  rec.continuous = false;
+  rec.interimResults = false;
+
+  rec.onstart = () => {
+    document.getElementById("out").innerText = "🎧 Listening...";
+  };
+
+  rec.onresult = (e) => {
+    document.getElementById("out").innerText =
+      "You said: " + e.results[0][0].transcript;
+  };
+
+  rec.onerror = (e) => {
+    document.getElementById("out").innerText =
+      "Error: " + e.error;
+  };
+
+  rec.start();
+}
+</script>
+
+</body>
+</html>
